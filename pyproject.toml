@@ -1,0 +1,25 @@
+[project]
+name = "tg-sticker-creator"
+dynamic = ["version"]
+description = "Make Telegram sticker packs from images, GIFs and videos, and keep them in sync with one click."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pillow>=10.3"]
+
+[project.scripts]
+tg-sticker-creator = "tg_sticker_creator.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/tg_sticker_creator/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests"]
